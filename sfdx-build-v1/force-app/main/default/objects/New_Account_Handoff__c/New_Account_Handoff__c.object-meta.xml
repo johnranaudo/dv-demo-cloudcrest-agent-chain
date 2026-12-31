@@ -5,12 +5,12 @@
     <enableActivities>true</enableActivities>
     <enableReports>true</enableReports>
     <enableSearch>true</enableSearch>
-    <label>New Account Handoff</label>
+    <label>DV Demo New Account Handoff</label>
     <nameField>
         <label>Handoff Name</label>
         <type>Text</type>
     </nameField>
-    <pluralLabel>New Account Handoffs</pluralLabel>
+    <pluralLabel>DV Demo New Account Handoffs</pluralLabel>
     <sharingModel>ReadWrite</sharingModel>
     <visibility>Public</visibility>
 </CustomObject>
