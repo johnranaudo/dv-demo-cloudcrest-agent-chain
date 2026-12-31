@@ -40,7 +40,7 @@ Acceptance criteria:
 - A customer can upload a credit form and submit a first order from a portal.
 
 Later / not phase one
-- Inventory in the CRM; mobile app for field techs; new logo on the quote template; newsletter signup.
+- Inventory in the CRM; mobile app for delivery staff; new logo on the quote template; newsletter signup.
 ```
 
 ## Automatic quality check result (before the Spec gate)
