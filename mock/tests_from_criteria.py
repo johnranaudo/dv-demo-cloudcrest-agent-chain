@@ -83,7 +83,9 @@ def t7(b):
 def t8(b):
     h = Handoff("SAMPLE - small account", credit_status="Pending", requested_credit_limit=4500)
     b.on_create(h)
-    return h.credit_status == "Pending", f"under $5,000, credit is {h.credit_status}"
+    if h.credit_status == "Pending":
+        return True, "under $5,000, credit is Pending; not auto-approved"
+    return False, f"FAIL: under $5,000, credit is {h.credit_status}; credit was auto-approved"
 
 
 def t9(b):

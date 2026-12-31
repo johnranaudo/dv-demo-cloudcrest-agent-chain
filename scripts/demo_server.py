@@ -175,7 +175,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8770)
     a = ap.parse_args()
-    chain.state()
+    # Always start from the current scripted run, so the dashboard cannot serve a stale saved run.
+    chain.reset()
+    import subprocess
+    subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "chain.py"), "auto"], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
     srv = ThreadingHTTPServer(("127.0.0.1", a.port), H)
     print(f"Pilot 1 demo: http://127.0.0.1:{a.port}/  (local only; Ctrl+C to stop)")
     srv.serve_forever()
