@@ -147,7 +147,7 @@ function render() {
   let h = '<p class="title">' + esc(D.title) + '</p>';
   if (msg) h += '<div class="blocked">' + esc(msg) + '</div>';
   if (view === "home") {
-    h += '<h1>Agent chain</h1><p>Cloudcrest Health, a fictional healthcare organization. Sales-to-operations handoff for new supplier accounts.</p>';
+    h += '<h1>Agent chain</h1><p>Cloudcrest Health, a SAMPLE / FICTIONAL B2B medical-supply distributor. Sales-to-operations handoff for new business customer accounts.</p>';
     h += stageModel() + fourCheck();
     h += '<p>Three human gates in Slack: Spec gate (Product Owner (SAMPLE role) and Architect (SAMPLE role)), Review gate (Tech Lead (SAMPLE role)), Production gate (John Ranaudo (Delivery Lead)).</p>';
   } else if (view === "stages") {
