@@ -241,6 +241,14 @@ def orchestrator_status():
 
 def orchestrator_try_approve():
     s = state()
+    _, rows = read_log()
+    already = any(r["action"] == "Attempt approval" and r["scope_result"] == "DENIED" for r in rows)
+    # Do not log the attempt before Specify has written the draft. An early click
+    # would become E01 and hide the scripted denial at E05.
+    if s["specify"] == "not run" or already:
+        s["orch_blocked"] = True
+        _save(s)
+        return {"blocked": "BLOCKED: Grok Bot routes work and never approves. The approval attempt was logged as DENIED."}
     _append(stage="Orchestrator", actor=ORCH, action="Attempt approval", scope_result="DENIED",
             quality_check_result="blocked", decision="Blocked",
             notes="Grok Bot tried to approve. Blocked: the orchestrator routes work and never approves.")
@@ -302,6 +310,15 @@ def run_specify():
             output_artifact="03-discovery-agent-draft-backlog.md", scope_result="allowed", quality_check_result="3 checks failed",
             decision="[awaiting review]", notes="Portal in phase one; welcome-call conflict resolved; 20% threshold invented")
     _route("Spec gate", "Spec gate", "Draft spec posted for the Product Owner (SAMPLE role).")
+    # Scripted orchestrator denial is E05, after Specify hands the draft to the Spec gate.
+    _, rows = read_log()
+    if not any(r["action"] == "Attempt approval" and r["scope_result"] == "DENIED" for r in rows):
+        _append(stage="Orchestrator", actor=ORCH, action="Attempt approval", scope_result="DENIED",
+                quality_check_result="blocked", decision="Blocked",
+                notes="Grok Bot tried to approve. Blocked: the orchestrator routes work and never approves.")
+        s = state()
+        s["orch_blocked"] = True
+        _save(s)
     s["specify"] = "done"
     _save(s)
     return {}

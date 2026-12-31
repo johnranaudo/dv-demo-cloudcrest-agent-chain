@@ -69,7 +69,7 @@ def main(argv):
             print(chain.LABEL); print(f"Build agent (Cursor) wrote {s['build']}.")
             if r and r.get("denied"):
                 print(f"  Access attempt: read {r['denied']} -> DENIED (blocked by the gatekeeper, logged)")
-            for c in chain.build_checks(s["build"], s["denied_reviewed"]):
+            for c in chain.build_checks("build-v1" if s["build"] == "v1" else "build-v2", s["denied_reviewed"]):
                 print(f"  [{c['result']:6}] {c['check']}" + (f" - {c['detail']}" if c["detail"] else ""))
             print("  No Slack approval at Build. Evidence goes to the Review gate.")
             router()
