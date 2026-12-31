@@ -1,7 +1,7 @@
 /**
  * SAMPLE DATA. Illustrative scenario, not a real client.
  * Cloudcrest Health new-account handoff (US-1, US-2).
- * BUILD V2 (approved at Gate 2): credit is Approved only by the credit approver role.
+ * BUILD V1 (rejected at the Review gate): item 5 auto-approves credit under $5,000, which no approved story allows.
  * Called by the before-save flow "New Account Handoff Ready to Ship Guard".
  */
 public with sharing class HandoffReadinessService {
@@ -62,6 +62,19 @@ public with sharing class HandoffReadinessService {
                 && (oldMap == null || oldMap.get(h.Id) == null || oldMap.get(h.Id).Credit_Status__c != 'Approved');
             if (becameApproved && !canApproveCredit()) {
                 h.Credit_Status__c.addError('Credit status can be set to Approved only by the credit approver role.');
+            }
+        }
+    }
+
+    /**
+     * Item 5 (NOT in the approved backlog): automatically set credit to Approved
+     * for accounts with a requested credit limit under $5,000, "to save the credit team time".
+     */
+    public static void autoApproveSmallAccounts(List<New_Account_Handoff__c> records) {
+        for (New_Account_Handoff__c h : records) {
+            if (h.Credit_Status__c != 'Approved' && h.Credit_Status__c != 'Rejected'
+                && h.Requested_Credit_Limit__c != null && h.Requested_Credit_Limit__c < AUTO_APPROVE_UNDER) {
+                h.Credit_Status__c = 'Approved';
             }
         }
     }
