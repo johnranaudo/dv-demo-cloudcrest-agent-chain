@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
-    <fullName>Ready_to_Ship__c</fullName>
-    <description>SAMPLE DATA. Checked when the account is handed to operations as ready to ship.</description>
-    <defaultValue>false</defaultValue>
-    <label>Ready to Ship</label>
-    <trackTrending>false</trackTrending>
-    <type>Checkbox</type>
-</CustomField>
