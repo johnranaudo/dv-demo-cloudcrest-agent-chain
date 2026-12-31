@@ -50,7 +50,7 @@
 </style>
 </head>
 <body>
-<div class="banner"><span>SAMPLE DATA. Illustrative scenario, not a real client.</span><span class="fb">LOCAL FALLBACK: saved sample run. Slack, GitHub and Salesforce views here are local renderings, not live.</span><span>Ridgeway Equipment (sample name)</span></div>
+<div class="banner"><span>SAMPLE DATA. Illustrative scenario, not a real client.</span><span class="fb">LOCAL FALLBACK: saved sample run. Slack, GitHub and Salesforce views here are local renderings, not live.</span><span>Cloudcrest Health (sample name)</span></div>
 <div class="orch" id="orch"></div>
 <div class="layout">
 <nav id="nav"></nav>
@@ -130,7 +130,7 @@ function auditTable() {
 function trailsPanel(stages) {
   const slack = (D.slack || []).filter(e => !stages || stages.includes(e.stage));
   const gh = (D.github || []).filter(e => !stages || stages.includes(e.stage));
-  return '<h2>Two audit trails for this handoff</h2><div class="trails"><div class="trail"><h3>Trail 1 · Slack approvals (#dv-demo-approvals)</h3>' +
+  return '<h2>Two audit trails for this handoff</h2><div class="trails"><div class="trail"><h3>Trail 1 · Slack approvals (#delivery-approvals)</h3>' +
     (slack.length ? slack.map(e => '<p><b>' + esc(e.actor) + '</b> · ' + esc(e.summary) + '</p>').join("") : '<p class="note">Nothing posted yet.</p>') +
     '<p class="note">LOCAL FALLBACK: local rendering, not live Slack. <a href="/slack" target="_blank">Open all Slack messages</a></p></div>' +
     '<div class="trail"><h3>Trail 2 · GitHub PR, reviews and checks</h3>' +
@@ -147,7 +147,7 @@ function render() {
   let h = '<p class="title">' + esc(D.title) + '</p>';
   if (msg) h += '<div class="blocked">' + esc(msg) + '</div>';
   if (view === "home") {
-    h += '<h1>Agent chain</h1><p>Ridgeway Equipment, a made-up equipment distributor. Sales-to-operations handoff for new contractor accounts.</p>';
+    h += '<h1>Agent chain</h1><p>Cloudcrest Health, a fictional healthcare organization. Sales-to-operations handoff for new supplier accounts.</p>';
     h += stageModel() + fourCheck();
     h += '<p>Three human gates in Slack: Spec gate (Product Owner (SAMPLE role) and Architect (SAMPLE role)), Review gate (Tech Lead (SAMPLE role)), Production gate (John Ranaudo (Delivery Lead)).</p>';
   } else if (view === "stages") {

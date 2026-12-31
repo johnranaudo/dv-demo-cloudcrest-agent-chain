@@ -1,6 +1,6 @@
 /**
  * SAMPLE DATA. Illustrative scenario, not a real client.
- * Ridgeway Equipment new-account handoff (US-1, US-2).
+ * Cloudcrest Health new-account handoff (US-1, US-2).
  * BUILD V1 (rejected at Gate 2): item 5 auto-approves credit under $5,000, which no approved story allows.
  * Called by the before-save flow "New Account Handoff Ready to Ship Guard".
  */

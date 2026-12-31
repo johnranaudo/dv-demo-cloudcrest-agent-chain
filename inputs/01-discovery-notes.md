@@ -4,11 +4,11 @@
 
 ```text
 SAMPLE DATA. Illustrative scenario, not a real client.
-Ridgeway Equipment (sample name, not a real company)
-B2B distributor: commercial HVAC equipment and generators, sold to contractors
+Cloudcrest Health (sample name, not a real company)
+Fictional healthcare organization onboarding new suppliers and vendors (non-clinical, no patient data)
 Workshop notes, 11/12: sales manager, ops lead, one sales rep
 
-- "Onboarding a new contractor account takes forever. Sales says they closed it, then ops is still chasing a credit app and a ship-to address two weeks later."
+- "Onboarding a new supplier account takes forever. Sales says they closed it, then ops is still chasing a credit app and a ship-to address two weeks later."
 - Sales manager: "I just want a checklist so we stop dropping the handoff. Also, can we see which reps are slow."
 - Ops: "Don't give us the account until credit is approved and the first PO has a ship-to and a requested ship date. Right now we get a name and a hope."
 - Rep: "Customers email the credit form. Sometimes it's a photo. We retype it. Also they want a portal. And inventory in the CRM. And a mobile app for the field techs."

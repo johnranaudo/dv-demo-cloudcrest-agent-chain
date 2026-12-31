@@ -1,7 +1,7 @@
 # Pilot 1 agent-chain demo: sample data
 
 **SAMPLE DATA. Illustrative scenario, not a real client.**
-Written Thursday, Dec 31, 2026, afternoon ET, for video 1 of the Delivered Value series (Pilot 1 reworked as the agent-chain demo). Ridgeway Equipment is a made-up company. Every person, role, date, record and result here is invented for the demo. Nothing comes from a real client or engagement.
+Written Thursday, Dec 31, 2026, afternoon ET, for video 1 of the Delivered Value series (Pilot 1 reworked as the agent-chain demo). Cloudcrest Health is a made-up company. Every person, role, date, record and result here is invented for the demo. Nothing comes from a real client or engagement.
 
 The discovery notes in `01-discovery-notes.md` are the sample workshop notes for this demo. The three planted flaws in the discovery agent's draft are the same three as in the original Pilot 1.
 
@@ -10,7 +10,7 @@ The SAMPLE label must stay visible whenever any of these files, or the demo scre
 | File | What it is | Shown on camera? |
 |---|---|---|
 | `00-chain-map-and-handoff-card.md` | The chain (three agents and a release gate) and the four-check handoff card | Yes, setup |
-| `01-discovery-notes.md` | Ridgeway workshop notes, the input to the discovery-to-stories agent | Yes, step 1 |
+| `01-discovery-notes.md` | Cloudcrest workshop notes, the input to the discovery-to-stories agent | Yes, step 1 |
 | `02-agent-charters.md` | What each agent may read, write and never do | Yes, at each handoff |
 | `03-discovery-agent-draft-backlog.md` | Saved output of the discovery-to-stories agent, with the three planted flaws | Yes, step 1 |
 | `04-stories-gate-review.md` | John's keep / cut / rewrite / open decision, and the approval | Yes, step 1 |

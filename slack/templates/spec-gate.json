@@ -1,5 +1,5 @@
 {
-  "channel": "#dv-demo-approvals",
+  "channel": "#delivery-approvals",
   "text": "Spec gate: {{summary}}",
   "blocks": [
     {

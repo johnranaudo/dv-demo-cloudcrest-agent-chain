@@ -1,6 +1,6 @@
 # SAMPLE DATA. Illustrative scenario, not a real client.
 
-# AGENTS.md: Pilot 1 agent-chain demo (Ridgeway Equipment, sample)
+# AGENTS.md: Pilot 1 agent-chain demo (Cloudcrest Health, sample)
 
 Video: Who Approved What the Agents Built? How I Run an Agent Chain Without Losing Control
 

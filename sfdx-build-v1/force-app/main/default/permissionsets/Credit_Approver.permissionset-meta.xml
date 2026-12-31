@@ -6,5 +6,5 @@
     </customPermissions>
     <description>SAMPLE DATA. Credit approver role: the only role that can set Credit Status to Approved.</description>
     <hasActivationRequired>false</hasActivationRequired>
-    <label>Credit Approver</label>
+    <label>DV Demo Cloudcrest Credit Approver</label>
 </PermissionSet>

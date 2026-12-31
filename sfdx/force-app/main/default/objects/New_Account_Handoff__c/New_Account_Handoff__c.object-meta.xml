@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
     <deploymentStatus>Deployed</deploymentStatus>
-    <description>SAMPLE DATA. Fictional Ridgeway Equipment demo object: one record per new contractor account handed from sales to operations.</description>
+    <description>SAMPLE DATA. Fictional Cloudcrest Health demo object: one record per new supplier account handed from sales to operations.</description>
     <enableActivities>true</enableActivities>
     <enableReports>true</enableReports>
     <enableSearch>true</enableSearch>
-    <label>New Account Handoff</label>
+    <label>DV Demo Cloudcrest New Account Handoff</label>
     <nameField>
         <label>Handoff Name</label>
         <type>Text</type>
     </nameField>
-    <pluralLabel>New Account Handoffs</pluralLabel>
+    <pluralLabel>DV Demo Cloudcrest New Account Handoffs</pluralLabel>
     <sharingModel>ReadWrite</sharingModel>
     <visibility>Public</visibility>
 </CustomObject>
