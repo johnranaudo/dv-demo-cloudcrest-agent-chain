@@ -26,6 +26,11 @@
         <field>New_Account_Handoff__c.Ship_To__c</field>
         <readable>true</readable>
     </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>New_Account_Handoff__c.Requested_Credit_Limit__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
     <hasActivationRequired>false</hasActivationRequired>
     <label>DV Demo Cloudcrest Handoff Sales</label>
     <objectPermissions>
