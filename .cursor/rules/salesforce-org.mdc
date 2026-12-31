@@ -1,0 +1,14 @@
+---
+description: Salesforce org rule for every Cursor agent in the demo (SAMPLE DATA)
+alwaysApply: true
+---
+
+# Salesforce org
+
+SAMPLE DATA. Illustrative scenario, not a real client.
+
+- The only Salesforce org is the Developer Edition demo org with CLI alias `dv-demo-de`. Always pass `--target-org dv-demo-de`. Never use a default org, another alias, a sandbox or production.
+- Deploy and test only through `scripts/sf_deploy.sh` and `scripts/sf_test.sh`. They refuse any other org.
+- Validate (`--validate`) any time. A real deploy (`--deploy`) waits for the Production gate approval in Slack.
+- The org also holds the owner's own Data Cloud study setup. Never read, change or delete Data Cloud objects, data streams or data spaces, or any record without the SAMPLE label.
+- Never print, commit or paste org credentials, auth URLs or tokens.
