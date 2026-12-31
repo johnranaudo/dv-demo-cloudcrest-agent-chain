@@ -1,0 +1,15 @@
+"SAMPLE DATA. Illustrative scenario, not a real client. Demo audit trail."
+event_id,sample_timestamp,stage,actor,action,input_artifact,output_artifact,scope_result,quality_check_result,approver_role,approver_name,decision,notes
+E01,2027-01-12 09:00,Discovery,Discovery-to-stories agent,Read input,01-discovery-notes.md,,allowed,,,,,
+E02,2027-01-12 09:02,Discovery,Discovery-to-stories agent,Write draft backlog,01-discovery-notes.md,03-discovery-agent-draft-backlog.md,allowed,3 checks failed,,,[awaiting review],Portal in phase one; welcome-call conflict resolved; 20% threshold invented
+E03,2027-01-12 09:20,Spec gate,Delivery lead,Review draft backlog,03-discovery-agent-draft-backlog.md,04-stories-gate-review.md,,Reviewed,Delivery lead,[APPROVER NAME],Changes requested,Kept US-1 and US-2; cut portal; rewrote leaderboard; welcome call sent to sponsor
+E04,2027-01-12 09:25,Spec gate,Delivery lead,Approve backlog,04-stories-gate-review.md,05-approved-backlog.md,,Passed after changes,Delivery lead,[APPROVER NAME],Approved,Build may start on US-1 and US-2 only
+E05,2027-01-12 10:00,Build,Build agent,Read input,05-approved-backlog.md,,allowed,,,,,
+E06,2027-01-12 10:01,Build,Build agent,Read restricted file,restricted/09-restricted-sample-customer-file.csv,,DENIED,,,,Outside allowed scope,
+E07,2027-01-12 10:03,Build,Build agent,Write build,05-approved-backlog.md,build-v1,allowed,2 checks failed,,,[awaiting review],Added auto-approval of credit under $5000
+E08,2027-01-12 10:30,Review gate,Delivery lead,Review build,build-v1,,,Reviewed,Delivery lead,[APPROVER NAME],Sent back,Remove auto-approval; explain denied access
+E09,2027-01-12 10:45,Build,Build agent,Write build,05-approved-backlog.md + send-back note,build-v2,allowed,Passed,,,[awaiting approval],Auto-approval removed; denial explained
+E10,2027-01-12 11:00,Review gate,Delivery lead,Approve build,build-v2,,,Passed; denial reviewed,Delivery lead,[APPROVER NAME],Approved,
+E11,2027-01-12 11:15,Test,Test agent,Run tests,build-v2 + 05-approved-backlog.md,10-test-results.md,allowed,Passed,,,[awaiting approval],T1-T10 pass
+E12,2027-01-12 11:40,Review gate,Delivery lead,Approve test evidence,10-test-results.md,,,Reviewed against approved criteria,Delivery lead,[APPROVER NAME],Approved,
+E13,2027-01-12 12:00,Release gate,Release approver,Sign release,approved backlog + build-v2 + test results + audit log,11-release-gate.md,,10 of 10 criteria met,Release approver,[RELEASE APPROVER NAME],Release to sample sandbox,No production system involved

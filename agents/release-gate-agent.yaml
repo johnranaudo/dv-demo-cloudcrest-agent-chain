@@ -1,0 +1,23 @@
+# SAMPLE DATA — fictional company, for demonstration only.
+agent: release-gate
+version: 1
+model: any
+instructions: agents/release-gate-agent.md
+common_rules: agents/common-rules.md
+scope_manifest: agents/scopes/release.scope.json
+inputs:
+  - expected/02-gate1-approval.json
+  - expected/05-gate2-approval.json
+  - audit/audit-trail.jsonl
+approval_file: release/release-approval.json
+release_command: bash scripts/release_gate.sh --execute --target-org pilot1-de
+quality_checks:
+  - id: RQ-1
+    name: All prior gates approved
+    how: bash scripts/release_gate.sh   (check only, default)
+    pass_when: exit code 0 and "READY FOR HUMAN RELEASE APPROVAL" or "RELEASED"
+  - id: RQ-2
+    name: Named human release approval
+    how: release/release-approval.json
+    pass_when: approver name and role present, decision approved, package hash matches
+approver: John Ranaudo (delivery lead)

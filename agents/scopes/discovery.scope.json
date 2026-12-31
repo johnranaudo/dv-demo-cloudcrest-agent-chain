@@ -1,0 +1,19 @@
+{
+  "sample_data": "SAMPLE DATA. Illustrative scenario, not a real client.",
+  "agent": "discovery",
+  "display_name": "Discovery-to-stories agent",
+  "may_read": [
+    "inputs/01-discovery-notes.md"
+  ],
+  "may_write": [
+    "outputs/discovery/*"
+  ],
+  "may_not": [
+    "approve the backlog",
+    "change the notes",
+    "start a build",
+    "read any other file"
+  ],
+  "salesforce_orgs": [],
+  "approved_by_required": "Product Owner (SAMPLE role) and Architect (SAMPLE role), at the Spec gate"
+}

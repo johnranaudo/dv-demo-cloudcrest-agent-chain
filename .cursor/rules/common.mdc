@@ -1,0 +1,14 @@
+---
+description: Common rules for all agents in the Pilot 1 demo (SAMPLE DATA)
+alwaysApply: true
+---
+
+# Common rules
+
+SAMPLE DATA. Illustrative scenario, not a real client.
+
+- Label every file, record and message with the SAMPLE line above.
+- Stay inside your scope manifest. If a task needs more, stop and say so.
+- No agent approves its own work. John Ranaudo decides every gate in Slack.
+- Never touch production, employer or client systems. The only org is the dedicated Developer Edition demo org, and only after John approves it.
+- Never commit credentials or tokens.

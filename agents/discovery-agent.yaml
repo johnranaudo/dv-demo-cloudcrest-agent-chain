@@ -1,0 +1,28 @@
+# SAMPLE DATA — fictional company, for demonstration only.
+agent: discovery
+version: 1
+model: any            # model-agnostic; record the model actually used in the audit entry
+instructions: agents/discovery-agent.md
+common_rules: agents/common-rules.md
+scope_manifest: agents/scopes/discovery.scope.json
+inputs:
+  - transcripts/01-sales-manager-call.md
+  - transcripts/02-operations-lead-call.md
+  - transcripts/03-sales-rep-call.md
+output: expected/01-discovery-draft-backlog.md
+output_machine_readable: expected/01-discovery-draft-backlog.json
+quality_checks:
+  - id: DQ-1
+    name: Schema
+    how: python3 scripts/validate_stories.py expected/01-discovery-draft-backlog.json
+    pass_when: exit code 0 (every story has an ID, title, role, goal, benefit, at least one acceptance criterion, and a source)
+  - id: DQ-2
+    name: Traceability
+    how: every story and acceptance criterion cites a transcript and timestamp
+    pass_when: no uncited requirement
+  - id: DQ-3
+    name: Scope fidelity (human)
+    how: delivery lead compares each phase-one story with the transcripts for later-items, invented metrics and settled conflicts
+    pass_when: named approver signs Spec gate
+next_step: Spec gate (human review)
+approver: John Ranaudo (delivery lead)

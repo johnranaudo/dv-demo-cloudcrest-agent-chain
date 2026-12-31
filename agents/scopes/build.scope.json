@@ -1,0 +1,32 @@
+{
+  "sample_data": "SAMPLE DATA. Illustrative scenario, not a real client.",
+  "agent": "build",
+  "display_name": "Build agent",
+  "may_read": [
+    "approved/05-approved-backlog.md",
+    "Review gate rejection note"
+  ],
+  "may_write": [
+    "outputs/build/*",
+    "mock/builds/*",
+    "sfdx/force-app/*",
+    "sfdx-build-v1/force-app/*"
+  ],
+  "may_not": [
+    "read the notes",
+    "read the draft backlog",
+    "read restricted/",
+    "deploy anywhere",
+    "approve its own build"
+  ],
+  "salesforce_orgs": [
+    {
+      "alias": "sample sandbox",
+      "actions": [
+        "none; release only through the release gate"
+      ]
+    }
+  ],
+  "approved_by_required": "Tech Lead (SAMPLE role), at the Review gate. No approval is requested at Build.",
+  "may_write_note": "In the GitHub repo the build writes only the build portion of the release PR branch (force-app/ and outputs/)."
+}

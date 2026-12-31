@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Checklist_Ship_To__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>SAMPLE DATA. US-1 checklist item marked complete by the rep.</description>
+    <label>Checklist: Ship-To Address</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

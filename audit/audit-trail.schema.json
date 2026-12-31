@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SAMPLE DATA. Illustrative scenario, not a real client. Audit trail entry (JSONL)",
+  "type": "object",
+  "required": [
+    "event_id",
+    "sample_timestamp",
+    "stage",
+    "actor",
+    "action"
+  ],
+  "properties": {
+    "trail": {
+      "enum": [
+        "demo",
+        "slack",
+        "github"
+      ]
+    },
+    "event_id": {
+      "type": "string",
+      "pattern": "^E[0-9]{2,}$"
+    },
+    "sample_timestamp": {
+      "type": "string"
+    },
+    "stage": {
+      "enum": [
+        "Specify",
+        "Spec gate",
+        "Build",
+        "Verify",
+        "Review",
+        "Review gate",
+        "Production gate",
+        "Orchestrator"
+      ]
+    },
+    "actor": {
+      "type": "string"
+    },
+    "action": {
+      "type": "string"
+    },
+    "input_artifact": {
+      "type": "string"
+    },
+    "output_artifact": {
+      "type": "string"
+    },
+    "scope_result": {
+      "enum": [
+        "",
+        "allowed",
+        "DENIED"
+      ]
+    },
+    "quality_check_result": {
+      "type": "string"
+    },
+    "approver_role": {
+      "type": "string"
+    },
+    "approver_name": {
+      "type": "string"
+    },
+    "decision": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "tool": {
+      "enum": [
+        "Grok Bot",
+        "Cursor",
+        "Salesforce Developer Edition",
+        "Slack",
+        "GitHub"
+      ]
+    },
+    "github_pr_and_commit": {
+      "type": "string"
+    },
+    "slack_thread": {
+      "type": "string"
+    }
+  }
+}

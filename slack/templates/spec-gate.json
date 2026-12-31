@@ -1,0 +1,59 @@
+{
+  "channel": "#dv-demo-approvals",
+  "text": "Spec gate: {{summary}}",
+  "blocks": [
+    {
+      "type": "context",
+      "elements": [
+        {
+          "type": "mrkdwn",
+          "text": "*SAMPLE DATA. Illustrative scenario, not a real client.* · LOCAL FALLBACK: local rendering, not live Slack."
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "text": {
+        "type": "plain_text",
+        "text": "Spec gate"
+      }
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "{{summary}}"
+      }
+    },
+    {
+      "type": "section",
+      "fields": [
+        {
+          "type": "mrkdwn",
+          "text": "*1. What the agent may touch*\nDraft spec and workshop notes."
+        },
+        {
+          "type": "mrkdwn",
+          "text": "*2. Quality check*\nThree draft-spec checks: later item, invented metric, stakeholder conflict."
+        },
+        {
+          "type": "mrkdwn",
+          "text": "*3. Named human approver*\nProduct Owner (SAMPLE role) and Architect (SAMPLE role). Both required."
+        },
+        {
+          "type": "mrkdwn",
+          "text": "*4. Audit trail*\nDemo event {{source_event}} · {{sample_timestamp}} (sample time). Grok Bot routed this and did not approve it."
+        }
+      ]
+    },
+    {
+      "type": "context",
+      "elements": [
+        {
+          "type": "mrkdwn",
+          "text": "Decision by named thread reply: APPROVE or REJECT, plus a reason. Local rendering only."
+        }
+      ]
+    }
+  ]
+}

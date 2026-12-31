@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.sf-cli/
+node_modules/
+.cache/
+runs/
+runs-archive/
+outputs/
+slack/rendered/
+earlier-draft/
+verification/shots/

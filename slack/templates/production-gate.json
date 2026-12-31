@@ -1,0 +1,59 @@
+{
+  "channel": "#dv-demo-approvals",
+  "text": "Production gate: {{summary}}",
+  "blocks": [
+    {
+      "type": "context",
+      "elements": [
+        {
+          "type": "mrkdwn",
+          "text": "*SAMPLE DATA. Illustrative scenario, not a real client.* · LOCAL FALLBACK: local rendering, not live Slack."
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "text": {
+        "type": "plain_text",
+        "text": "Production gate"
+      }
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "{{summary}}"
+      }
+    },
+    {
+      "type": "section",
+      "fields": [
+        {
+          "type": "mrkdwn",
+          "text": "*1. What the agent may touch*\nApprovals, release PR, checks and audit log. No agent may approve."
+        },
+        {
+          "type": "mrkdwn",
+          "text": "*2. Quality check*\nRelease criteria and required checks on the current commit. Production approval: simulated."
+        },
+        {
+          "type": "mrkdwn",
+          "text": "*3. Named human approver*\nJohn Ranaudo (Delivery Lead)."
+        },
+        {
+          "type": "mrkdwn",
+          "text": "*4. Audit trail*\nDemo event {{source_event}} · {{sample_timestamp}} (sample time). Grok Bot routed this and did not approve it."
+        }
+      ]
+    },
+    {
+      "type": "context",
+      "elements": [
+        {
+          "type": "mrkdwn",
+          "text": "Decision by named thread reply: APPROVE or REJECT, plus a reason. Local rendering only."
+        }
+      ]
+    }
+  ]
+}

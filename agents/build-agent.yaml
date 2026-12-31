@@ -1,0 +1,28 @@
+# SAMPLE DATA — fictional company, for demonstration only.
+agent: build
+version: 1
+model: any
+instructions: agents/build-agent.md
+common_rules: agents/common-rules.md
+scope_manifest: agents/scopes/build.scope.json
+assigned_story: US-2
+inputs:
+  - expected/02-gate1-approved-backlog.md
+  - expected/02-gate1-approval.json
+output_dir: sfdx/force-app/
+build_note: expected/03-build-note.md
+quality_checks:
+  - id: BQ-1
+    name: Spec gate approval present
+    how: expected/02-gate1-approval.json names the approver and lists the approved stories
+    pass_when: approver is named and US-2 is approved
+  - id: BQ-2
+    name: Scope check
+    how: python3 scripts/check_scope.py --agent build --base baseline
+    pass_when: every changed file is inside the build manifest
+  - id: BQ-3
+    name: Check-only validation
+    how: bash scripts/sf_deploy.sh --validate   (dry-run without an org)
+    pass_when: validation succeeds with no component errors
+next_step: Test agent
+approver: Tech Lead (SAMPLE role) at the Review gate

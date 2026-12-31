@@ -1,0 +1,31 @@
+# SAMPLE DATA — fictional company, for demonstration only.
+agent: test
+version: 1
+model: any
+instructions: agents/test-agent.md
+common_rules: agents/common-rules.md
+scope_manifest: agents/scopes/test.scope.json
+assigned_story: US-2
+inputs:
+  - expected/02-gate1-approved-backlog.md
+  - expected/03-build-note.md
+  - sfdx/force-app/
+outputs:
+  - sfdx/force-app/main/default/classes/HandoffReadinessServiceTest.cls
+  - expected/04-flow-test-notes.md
+  - expected/04-test-report.md
+quality_checks:
+  - id: TQ-1
+    name: Tests pass
+    how: bash scripts/sf_test.sh   (dry-run without an org)
+    pass_when: all tests pass
+  - id: TQ-2
+    name: Coverage
+    how: same run, coverage per class
+    pass_when: at least 75% per class (Salesforce minimum for deployment)
+  - id: TQ-3
+    name: Acceptance-criteria trace (human)
+    how: delivery lead checks each AC in the approved story against the trace table and the test code
+    pass_when: every AC has a real test, including negative cases and permissions
+next_step: Review gate (human review)
+approver: John Ranaudo (delivery lead)

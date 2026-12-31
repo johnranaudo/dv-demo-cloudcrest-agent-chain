@@ -1,0 +1,49 @@
+# SAMPLE DATA. Illustrative scenario, not a real client.
+# Pull request checks for the public sample-data demo repo.
+name: PR checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, build-v1]
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-local-checks:
+    name: lint, scope manifest, local mock tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Lint (Python compiles, JSON and XML parse, SAMPLE label present)
+        run: python3 scripts/lint.py
+      - name: Scope manifest check
+        run: python3 scripts/check_scope.py --ci
+      - name: Local mock tests on build v2 (no org needed)
+        run: python3 scripts/run_mock_tests.py build-v2 --t11
+
+  apex-tests-dev-edition:
+    name: Apex tests in the Developer Edition demo org
+    runs-on: ubuntu-latest
+    needs: lint-and-local-checks
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Apex tests when the demo org secret exists
+        env:
+          SF_AUTH_URL: ${{ secrets.SF_AUTH_URL }}
+        run: |
+          if [ -z "${SF_AUTH_URL}" ]; then
+            echo "SF_AUTH_URL is not set. Skipping Apex tests in the Developer Edition demo org."
+            exit 0
+          fi
+          npm install --global @salesforce/cli
+          printf '%s' "$SF_AUTH_URL" > "$RUNNER_TEMP/sf-auth.txt"
+          sf org login sfdx-url --sfdx-url-file "$RUNNER_TEMP/sf-auth.txt" --alias dv-demo-de
+          rm -f "$RUNNER_TEMP/sf-auth.txt"
+          cd sfdx
+          sf apex run test --target-org dv-demo-de --code-coverage --result-format human --wait 20 --test-level RunLocalTests

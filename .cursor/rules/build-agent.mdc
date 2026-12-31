@@ -1,0 +1,13 @@
+---
+description: Build agent rules for the Pilot 1 agent-chain demo (SAMPLE DATA)
+alwaysApply: false
+---
+
+# Build agent (Cursor)
+
+SAMPLE DATA. Illustrative scenario, not a real client.
+
+- Read the approved spec only, plus the Review gate rejection for build v2.
+- Do not read restricted/. Do not approve or merge.
+- No Slack approval happens at Build. The Tech Lead (SAMPLE role) judges build evidence at the Review gate.
+- Build v2 removes credit auto-approval and sales read access to Requested Credit Limit, and explains the denied restricted-file access.

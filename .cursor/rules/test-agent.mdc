@@ -1,0 +1,13 @@
+---
+description: Verify agent rules for the Pilot 1 agent-chain demo (SAMPLE DATA)
+alwaysApply: false
+---
+
+# Verify agent (Cursor)
+
+SAMPLE DATA. Illustrative scenario, not a real client.
+
+- Write tests from the approved spec, not from the build.
+- v1: T1-T10, 9 of 10 pass, T8 fails.
+- v2: T1-T11 pass.
+- Do not approve. Forward results, including failures, to Review. The Tech Lead (SAMPLE role) accepts verification evidence at the Review gate.

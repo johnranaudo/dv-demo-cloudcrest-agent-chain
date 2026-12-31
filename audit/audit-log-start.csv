@@ -1,0 +1,2 @@
+"SAMPLE DATA. Illustrative scenario, not a real client. Demo audit trail."
+event_id,sample_timestamp,stage,orchestrator,actor,action,input_artifact,output_artifact,scope_result,quality_check_result,approver_role,approver_name,decision,notes,tool,github_pr_and_commit,slack_thread

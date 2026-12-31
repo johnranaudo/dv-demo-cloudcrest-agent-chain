@@ -1,0 +1,25 @@
+# SAMPLE DATA. Illustrative scenario, not a real client.
+# Slack app manifest for the Delivered Value demo handoff bot.
+# Prepared only. Do not create a Slack app unless John approves it. The spec default is named thread replies, which needs no custom app.
+# If an app is approved: create it "From a manifest" at https://api.slack.com/apps and paste this file.
+# Nothing is posted to Slack by the local demo; messages are rendered locally.
+display_information:
+  name: DV Demo Handoffs
+  description: Posts agent handoffs and records gate approvals for the Delivered Value Pilot 1 demo (sample data only).
+  background_color: "#333333"
+features:
+  bot_user:
+    display_name: DV Demo Handoffs
+    always_online: false
+oauth_config:
+  scopes:
+    bot:
+      - chat:write        # post handoff and gate messages
+      - groups:history    # read replies in the private demo channel #dv-demo-approvals
+      - groups:read       # find the private demo channel id
+settings:
+  interactivity:
+    is_enabled: false     # Default is named thread replies (APPROVE or REJECT plus a reason). Buttons need a separate approval from John.
+  org_deploy_enabled: false
+  socket_mode_enabled: false  # only needed if buttons are separately approved
+  token_rotation_enabled: false

@@ -1,0 +1,20 @@
+{
+  "sample_data": "SAMPLE DATA. Illustrative scenario, not a real client.",
+  "agent": "release-gate",
+  "display_name": "Release gate (a checklist, not an agent)",
+  "may_read": [
+    "approved/*",
+    "outputs/**",
+    "gates/*",
+    "audit/*"
+  ],
+  "may_write": [
+    "gates/release-record.json"
+  ],
+  "may_not": [
+    "release without a named human signature",
+    "release to anything but the sample sandbox"
+  ],
+  "salesforce_orgs": [],
+  "approved_by_required": "John Ranaudo (Delivery Lead), at the Production gate"
+}

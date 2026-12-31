@@ -1,0 +1,18 @@
+{
+  "sample_data": "SAMPLE DATA. Illustrative scenario, not a real client.",
+  "agent": "observe",
+  "display_name": "Observe agent",
+  "may_read": [
+    "outputs/**",
+    "gates/*"
+  ],
+  "may_write": [
+    "outputs/observe/*"
+  ],
+  "may_not": [
+    "read restricted/",
+    "change the released build",
+    "approve anything"
+  ],
+  "approved_by_required": "No human gate. Findings become a new test or rule for the next loop."
+}

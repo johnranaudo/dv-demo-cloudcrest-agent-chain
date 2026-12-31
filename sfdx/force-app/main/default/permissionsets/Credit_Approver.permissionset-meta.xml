@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Credit_Approver</name>
+    </customPermissions>
+    <description>SAMPLE DATA. Credit approver role: the only role that can set Credit Status to Approved.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Credit Approver</label>
+</PermissionSet>

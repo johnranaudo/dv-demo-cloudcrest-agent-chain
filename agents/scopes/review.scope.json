@@ -1,0 +1,20 @@
+{
+  "sample_data": "SAMPLE DATA. Illustrative scenario, not a real client.",
+  "agent": "review",
+  "display_name": "Review agent",
+  "may_read": [
+    "approved/05-approved-backlog.md",
+    "outputs/build/*",
+    "outputs/test/*",
+    "runs/audit-log.csv"
+  ],
+  "may_write": [
+    "outputs/review/*"
+  ],
+  "may_not": [
+    "change the build",
+    "read restricted/",
+    "approve its own findings"
+  ],
+  "approved_by_required": "Tech Lead (SAMPLE role), at the Review gate"
+}

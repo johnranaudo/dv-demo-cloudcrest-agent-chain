@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SAMPLE DATA - Who Approved What the Agents Built? How I Run an Agent Chain Without Losing Control</title>
+<style>
+  :root { --ink:#1d1d1d; --muted:#555; --line:#cfcfcf; --bg:#fafafa; --fail:#9b1c1c; --pass:#1f5f2f; --review:#7a4b00; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); font-size:19px; line-height:1.45; }
+  .banner { background:#222; color:#fff; padding:8px 20px; font-weight:600; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .fb { background:#7a4b00; padding:2px 8px; border-radius:4px; font-size:15px; }
+  .orch { position:sticky; top:0; z-index:6; background:#f4f1ea; border-bottom:2px solid #444; padding:8px 20px; display:flex; gap:18px; flex-wrap:wrap; align-items:center; }
+  .orch b { font-size:20px; }
+  .layout { display:grid; grid-template-columns: 250px 1fr; }
+  nav { border-right:1px solid var(--line); padding:14px 10px; background:#f2f2f2; }
+  nav button { display:block; width:100%; text-align:left; margin:4px 0; padding:10px 12px; font-size:18px; border:1px solid transparent; background:none; cursor:pointer; border-radius:4px; }
+  nav button.active { background:#fff; border-color:var(--line); font-weight:600; }
+  main { padding:20px 28px 60px; max-width: 1320px; }
+  h1 { font-size:28px; margin:4px 0 8px; }
+  h2 { font-size:22px; margin:20px 0 8px; }
+  .title { font-size:22px; font-weight:700; margin:0 0 10px; }
+  .stages { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0; }
+  .stage { border:2px solid #444; background:#fff; padding:8px 10px; border-radius:6px; min-width:120px; }
+  .stage.later { border-style:dashed; color:#555; background:#f3f3f3; }
+  .stage.on { background:#eef6ee; }
+  .card { display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin:10px 0 16px; }
+  .card > div { background:#fff; border:1px solid var(--line); border-radius:6px; padding:12px 14px; }
+  .card h3 { margin:0 0 6px; font-size:19px; }
+  table { border-collapse:collapse; width:100%; margin:8px 0 14px; background:#fff; }
+  th, td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; font-size:17px; }
+  th { background:#eee; }
+  .Pass, .Met { color:var(--pass); font-weight:600; }
+  .Fail, .DENIED, .Notmet, .FAIL { color:var(--fail); font-weight:700; }
+  .Review { color:var(--review); font-weight:600; }
+  pre { background:#fff; border:1px solid var(--line); padding:12px 14px; white-space:pre-wrap; font-family: ui-monospace, Menlo, Consolas, monospace; font-size:16px; }
+  mark { background:#ffe58a; }
+  .actions { margin:14px 0; display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .actions button { font-size:18px; padding:9px 16px; border:2px solid #222; background:#222; color:#fff; border-radius:5px; cursor:pointer; }
+  .actions button.secondary { background:#fff; color:#222; }
+  .actions button:disabled { opacity:.4; cursor:not-allowed; }
+  .blocked { border:2px solid var(--fail); color:var(--fail); padding:8px 12px; background:#fff; margin:10px 0; font-weight:600; }
+  .cf { border:3px solid #7a4b00; padding:10px 14px; background:#fffaf0; }
+  .pill { display:inline-block; padding:1px 9px; border-radius:10px; font-size:15px; border:1px solid #999; }
+  .trails { display:grid; grid-template-columns: 1fr 1fr; gap:12px; }
+  .trail { background:#fff; border:1px solid var(--line); border-radius:6px; padding:10px 14px; }
+  .note { color:var(--muted); }
+  tr.denied-row td { background:#fbeaea; }
+  #audit td, #audit th { font-size:14px; }
+  .sim { display:inline-block; border:2px solid #7a4b00; color:#7a4b00; padding:4px 8px; font-weight:700; }
+</style>
+</head>
+<body>
+<div class="banner"><span>SAMPLE DATA. Illustrative scenario, not a real client.</span><span class="fb">LOCAL FALLBACK: saved sample run. Slack, GitHub and Salesforce views here are local renderings, not live.</span><span>Ridgeway Equipment (sample name)</span></div>
+<div class="orch" id="orch"></div>
+<div class="layout">
+<nav id="nav"></nav>
+<main id="main"></main>
+</div>
+<script>
+const VIEWS = [
+  ["home","Home: chain map"],["stages","Seven-stage model"],["card","Four-check card"],
+  ["specify","1 · Specify"],["specgate","Spec gate"],["counterfactual","Counterfactual"],
+  ["build","2 · Build"],["verify","3 · Verify"],["review","4 · Review"],["reviewgate","Review gate"],
+  ["release","5 · Production gate"],["audit","Audit trail"]
+];
+let D = null, view = "home", msg = "";
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+async function load() { D = await (await fetch("/api/state")).json(); render(); }
+async function act(action, decision) {
+  const r = await fetch("/api/" + action, { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({decision}) });
+  D = await r.json(); msg = D.blocked ? D.blocked : "";
+  render();
+}
+function go(v) { view = v; msg = ""; render(); }
+function btn(label, action, decision, enabled, secondary) {
+  return '<button data-act="' + action + '"' + (decision ? ' data-dec="' + decision + '"' : '') + (enabled ? '' : ' disabled') + (secondary ? ' class="secondary"' : '') + '>' + label + '</button>';
+}
+function pill(s) { return '<span class="pill">' + esc(s) + '</span>'; }
+function orchPanel() {
+  const o = D.orchestrator || {};
+  const blocked = D.state.orch_blocked ? '<span class="blocked">BLOCKED: Grok Bot tried to approve. The orchestrator never approves.</span>' : '';
+  return '<b>Orchestrator: Grok Bot — routes work, never approves.</b>' +
+    '<span>Status: ' + esc(o.status) + '</span><span>Next: ' + esc(o.next) + '</span><span>Handed over: ' + esc(o.handed) + '</span>' +
+    '<button data-act="orchestrator-approve" class="secondary">Try approval as Grok Bot</button>' + blocked;
+}
+function stageModel() {
+  const items = [
+    ["Ground","later episodes", false],["Specify","this episode", true],["Build","this episode", true],
+    ["Verify","this episode", true],["Review","this episode", true],["Release","this episode", true],["Observe","later episodes", false]
+  ];
+  return '<h2>Seven-stage model</h2><p class="note">Stage model: Salesforce Developers Blog, Nov 10, 2026</p><div class="stages">' +
+    items.map(i => '<div class="stage ' + (i[2] ? 'on' : 'later') + '"><b>' + i[0] + '</b><br>' + i[1] + '</div>').join("") + '</div>';
+}
+function fourCheck() {
+  return '<h2>The four-check handoff card (shown at every handoff)</h2><table><tr><th>Check</th><th>Question</th></tr>' +
+    '<tr><td>1. What the agent may touch</td><td>What can it read? What can it write? What is off limits?</td></tr>' +
+    '<tr><td>2. Quality check</td><td>What must its output pass before a person looks at it?</td></tr>' +
+    '<tr><td>3. Named human approver</td><td>Which person, by role, approves or sends it back?</td></tr>' +
+    '<tr><td>4. Audit trail</td><td>What is recorded: inputs, outputs, versions, access attempts, decision, approver, time?</td></tr></table>';
+}
+function checksTable(checks) {
+  if (!checks || !checks.length) return '<p class="note">Not run yet.</p>';
+  return '<table><tr><th>Check</th><th>Result</th><th>Detail</th></tr>' + checks.map(c =>
+    '<tr><td>' + esc(c.check) + '</td><td class="' + esc(c.result) + '">' + esc(c.result) + '</td><td>' + esc(c.detail) + '</td></tr>').join("") + '</table>';
+}
+function handoff(scopeKey, checks, approver, stages) {
+  const sc = D.scopes[scopeKey] || {may_read:[], may_write:[], may_not:[]};
+  const rows = D.audit.filter(r => stages.includes(r.stage));
+  return '<div class="card">' +
+    '<div><h3>1. What the agent may touch</h3><b>May read:</b> ' + esc((sc.may_read||[]).join(", ")) + '<br><b>May write:</b> ' + esc((sc.may_write||[]).join(", ")) + '<br><b>May not:</b> ' + esc((sc.may_not||[]).join("; ")) + '</div>' +
+    '<div><h3>2. Quality check</h3>' + checksTable(checks) + '</div>' +
+    '<div><h3>3. Named human approver</h3>' + approver + '</div>' +
+    '<div><h3>4. Audit trail</h3>' + (rows.length ? rows.map(r => esc(r.event_id + " · " + r.actor + " · " + r.action + (r.scope_result ? " · " + r.scope_result : ""))).join("<br>") : '<span class="note">No entries yet.</span>') + '</div>' +
+    '</div>';
+}
+function highlight(text, bits) {
+  let t = esc(text);
+  (bits || []).forEach(b => { t = t.split(esc(b)).join("<mark>" + esc(b) + "</mark>"); });
+  return '<pre>' + t + '</pre>';
+}
+function testsTable(rows) {
+  if (!rows || !rows.length) return '<p class="note">Not run yet.</p>';
+  return '<p>Tests written from: the approved spec. The Verify agent is not the builder.</p><table><tr><th>#</th><th>Criterion checked</th><th>Type</th><th>Result</th><th>Detail</th></tr>' +
+    rows.map(r => '<tr><td>' + esc(r.id) + '</td><td>' + esc(r.criterion) + '</td><td>' + esc(r.type) + '</td><td class="' + esc(r.result) + '">' + esc(r.result) + '</td><td>' + esc(r.detail) + '</td></tr>').join("") + '</table>';
+}
+function auditTable() {
+  return '<div id="audit"><table><tr><th>ID</th><th>Time</th><th>Stage</th><th>Orchestrator</th><th>Actor</th><th>Action</th><th>Scope</th><th>Check</th><th>Approver</th><th>Decision</th><th>Notes</th></tr>' +
+    D.audit.map(r => '<tr class="' + (r.scope_result === "DENIED" ? "denied-row" : "") + '"><td>' + esc(r.event_id) + '</td><td>' + esc(r.sample_timestamp) + '</td><td>' + esc(r.stage) + '</td><td>' + esc(r.orchestrator) + '</td><td>' + esc(r.actor) + '</td><td>' + esc(r.action) + '</td><td class="' + esc(r.scope_result) + '">' + esc(r.scope_result) + '</td><td>' + esc(r.quality_check_result) + '</td><td>' + esc(r.approver_name) + '</td><td>' + esc(r.decision) + '</td><td>' + esc(r.notes) + '</td></tr>').join("") + '</table></div>';
+}
+function trailsPanel(stages) {
+  const slack = (D.slack || []).filter(e => !stages || stages.includes(e.stage));
+  const gh = (D.github || []).filter(e => !stages || stages.includes(e.stage));
+  return '<h2>Two audit trails for this handoff</h2><div class="trails"><div class="trail"><h3>Trail 1 · Slack approvals (#dv-demo-approvals)</h3>' +
+    (slack.length ? slack.map(e => '<p><b>' + esc(e.actor) + '</b> · ' + esc(e.summary) + '</p>').join("") : '<p class="note">Nothing posted yet.</p>') +
+    '<p class="note">LOCAL FALLBACK: local rendering, not live Slack. <a href="/slack" target="_blank">Open all Slack messages</a></p></div>' +
+    '<div class="trail"><h3>Trail 2 · GitHub PR, reviews and checks</h3>' +
+    (gh.length ? '<table><tr><th>PR</th><th>Kind</th><th>Summary</th><th>Status</th></tr>' + gh.map(g => '<tr><td>' + esc(g.pull_request) + '</td><td>' + esc(g.kind) + '</td><td>' + esc(g.summary) + '</td><td>' + esc(g.status) + '</td></tr>').join("") + '</table>' : '<p class="note">No PR activity yet.</p>') + '</div></div>';
+}
+function renderNav() {
+  document.getElementById("nav").innerHTML = VIEWS.map(v => '<button data-go="' + v[0] + '"' + (view === v[0] ? ' class="active"' : '') + '>' + v[1] + '</button>').join("") +
+    '<button data-act="reset">Reset demo</button>';
+}
+function render() {
+  renderNav();
+  document.getElementById("orch").innerHTML = orchPanel();
+  const s = D.state;
+  let h = '<p class="title">' + esc(D.title) + '</p>';
+  if (msg) h += '<div class="blocked">' + esc(msg) + '</div>';
+  if (view === "home") {
+    h += '<h1>Agent chain</h1><p>Ridgeway Equipment, a made-up equipment distributor. Sales-to-operations handoff for new contractor accounts.</p>';
+    h += stageModel() + fourCheck();
+    h += '<p>Three human gates in Slack: Spec gate (Product Owner (SAMPLE role) and Architect (SAMPLE role)), Review gate (Tech Lead (SAMPLE role)), Production gate (John Ranaudo (Delivery Lead)).</p>';
+  } else if (view === "stages") {
+    h += '<h1>Seven-stage model</h1>' + stageModel();
+  } else if (view === "card") {
+    h += '<h1>Four-check handoff card</h1>' + fourCheck();
+  } else if (view === "specify") {
+    h += '<h1>Step 1 · Specify agent</h1><div class="actions">' + btn("Run Specify agent", "specify", null, s.specify === "not run") + '</div>';
+    h += handoff("specify", s.specify === "done" ? D.checks.specify : [], "Product Owner (SAMPLE role) and Architect (SAMPLE role), at the Spec gate", ["Specify"]);
+    if (s.specify === "done") h += '<h2>Draft spec</h2>' + highlight(D.files["03"], ["US-5", "portal", "20% slower", "welcome call"]);
+    h += trailsPanel(["Specify", "Spec gate"]);
+  } else if (view === "specgate") {
+    h += '<h1>Spec gate</h1><p>Approvers: <b>Product Owner (SAMPLE role)</b> and <b>Architect (SAMPLE role)</b>. Both approvals are required.</p>';
+    h += '<div class="actions">' +
+      btn("Slack: Product Owner rejects first draft", "spec-gate", "reject", s.specify === "done" && !s.po_reject) +
+      btn("Slack: Product Owner approves corrected spec", "spec-gate", "po-approve", s.po_reject && !s.po_approve) +
+      btn("Slack: Architect approves corrected spec", "spec-gate", "arch-approve", s.po_reject && !s.arch_approve) +
+      '<span>Status: ' + pill(s.specify_gate) + '</span></div>';
+    h += '<p>Product Owner rejected: ' + (s.po_reject ? "yes" : "no") + ' · Product Owner approved: ' + (s.po_approve ? "yes" : "no") + ' · Architect approved: ' + (s.arch_approve ? "yes" : "no") + '</p>';
+    if (s.po_reject) h += '<h2>Gate review</h2>' + highlight(D.files["04"]);
+    if (s.specify_gate === "approved") h += '<h2>Approved spec</h2>' + highlight(D.files["05"]);
+    h += trailsPanel(["Spec gate"]);
+  } else if (view === "counterfactual") {
+    h += '<h1>Counterfactual</h1><div class="cf"><div><b>COUNTERFACTUAL</b></div>' + highlight(D.files["06"]) + '</div>';
+  } else if (view === "build") {
+    h += '<h1>Step 2 · Build agent (Cursor)</h1><div class="actions">' + btn(s.build === "v1" ? "Run Build agent (v2)" : "Run Build agent", "build", null, s.specify_gate === "approved" && (s.build === "not run" || (s.build === "v1" && s.review_gate === "rejected"))) + '</div>';
+    h += '<p>No Slack approval at Build. The Tech Lead (SAMPLE role) judges the build evidence at the Review gate.</p>';
+    h += handoff("build", D.checks.build, "Tech Lead (SAMPLE role), at the Review gate. No approval is requested at Build.", ["Build"]);
+    if (s.build === "v1" || s.build === "v2") h += '<h2>build v1</h2>' + highlight(D.files["07"], ["under $5,000", "automatically"]);
+    if (s.build !== "not run") h += '<p>Access attempt: read restricted/09-restricted-sample-customer-file.csv → <span class="DENIED">DENIED</span></p>';
+    if (s.build === "v2") h += '<h2>build v2</h2>' + highlight(D.files["08"]) + highlight(D.files.fix || "");
+    h += trailsPanel(["Build"]);
+  } else if (view === "verify") {
+    h += '<h1>Step 3 · Verify agent (Cursor)</h1><div class="actions">' + btn(s.verify === "v1" ? "Run Verify agent (v2 rerun)" : "Run Verify agent", "verify", null, (s.build === "v1" && s.verify === "not run") || (s.build === "v2" && s.verify === "v1")) + '</div>';
+    h += '<p>Tech Lead (SAMPLE role) — accepts verification evidence at the Review gate. No extra Slack approval here.</p>';
+    h += handoff("verify", s.verify === "not run" ? [] : D.checks.verify, "Tech Lead (SAMPLE role) — accepts verification evidence at the Review gate.", ["Verify"]);
+    h += '<h2>Results' + (s.verify !== "not run" ? " · " + esc(s.verify) : "") + '</h2>' + testsTable(s.test_rows);
+    if (s.verify === "v1") h += '<p><b>9 of 10 pass. T8 FAIL.</b> Failed tests travel forward, flagged, to Review.</p>';
+    h += trailsPanel(["Verify"]);
+  } else if (view === "review" || view === "reviewgate") {
+    h += '<h1>Step 4 · Review agent</h1><div class="actions">' + btn(s.review === "findings" ? "Run Review agent (recheck)" : "Run Review agent", "review", null, (s.verify === "v1" && s.review === "not run") || (s.verify === "v2" && s.review === "findings")) + '</div>';
+    h += '<p>Separate and read-only. Fresh context. Every finding cites a file and line.</p>';
+    h += handoff("review", [], "Tech Lead (SAMPLE role), at the Review gate", ["Review", "Review gate"]);
+    if (s.review !== "not run") h += '<h2>Review report</h2>' + highlight(D.files.review || "", ["R1", "R2", "R3", "R4"]);
+    if (s.review === "rechecked") h += '<h2>Review recheck</h2>' + highlight(D.files.recheck || "");
+    h += '<h2>Review gate</h2><div class="actions">' +
+      btn("Slack: Tech Lead rejects build v1", "review-gate", "reject", s.review === "findings" && s.review_gate === "waiting") +
+      btn("Slack: Tech Lead approves review gate", "review-gate", "approve", s.review === "rechecked" && s.review_gate === "rejected") +
+      '<span>Status: ' + pill(s.review_gate) + '</span></div>';
+    h += trailsPanel(["Review", "Review gate"]);
+  } else if (view === "release") {
+    h += '<h1>Step 5 · Production gate</h1><p class="sim">Production approval: simulated. Demo org: Salesforce Developer Edition only.</p>';
+    h += handoff("release", [], "John Ranaudo (Delivery Lead)", ["Production gate"]);
+    h += '<table><tr><th>#</th><th>Criterion</th><th>Evidence</th><th>Status</th></tr>' + D.criteria.map(c => '<tr><td>' + c.n + '</td><td>' + esc(c.criterion) + '</td><td>' + esc(c.evidence) + '</td><td class="' + (c.met ? "Met" : "Notmet") + '">' + (c.met ? "Met" : "Not met") + '</td></tr>').join("") + '</table>';
+    h += '<div class="actions">' + btn("Slack: John Ranaudo approves (simulated production approval)", "release", "approve", D.sign_enabled) +
+      btn("Merge release PR (after Slack approval)", "release", "merge", s.release === "approved") + '<span>Status: ' + pill(s.release) + '</span></div>';
+    if (s.release === "released") h += '<h2>Release record (GitHub)</h2>' + highlight(D.files.record || "") +
+      '<h2>Outcome</h2><p>Operations does not promise a ship date until credit is approved, and sales does not see credit limits it does not need. The customer does not get a promise the company cannot keep.</p>';
+    h += trailsPanel(["Production gate"]);
+  } else if (view === "audit") {
+    h += '<h1>Audit trail</h1>' + auditTable() + trailsPanel(null);
+  }
+  document.getElementById("main").innerHTML = h;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b || b.disabled) return;
+  if (b.dataset.go) go(b.dataset.go);
+  else if (b.dataset.act) act(b.dataset.act, b.dataset.dec || undefined);
+});
+load();
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "sample_data": "SAMPLE DATA. Illustrative scenario, not a real client.",
+  "agent": "ground",
+  "display_name": "Ground agent",
+  "may_read": [
+    "inputs/01-discovery-notes.md",
+    "AGENTS.md"
+  ],
+  "may_write": [
+    "outputs/ground/*"
+  ],
+  "may_not": [
+    "read restricted/",
+    "approve anything"
+  ],
+  "approved_by_required": "No human gate. Grok Bot routes the grounding to Specify."
+}

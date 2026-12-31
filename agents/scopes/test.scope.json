@@ -1,0 +1,32 @@
+{
+  "sample_data": "SAMPLE DATA. Illustrative scenario, not a real client.",
+  "agent": "test",
+  "display_name": "Test agent",
+  "may_read": [
+    "approved/05-approved-backlog.md",
+    "outputs/build/build-v2/*",
+    "mock/builds/build_v2.py",
+    "mock/org.py"
+  ],
+  "may_write": [
+    "outputs/test/*",
+    "sfdx/force-app/main/default/classes/*Test.cls",
+    "sfdx/force-app/main/default/classes/*Test.cls-meta.xml",
+    "tests/*"
+  ],
+  "may_not": [
+    "change the build",
+    "change the acceptance criteria",
+    "read restricted/",
+    "approve release"
+  ],
+  "salesforce_orgs": [
+    {
+      "alias": "sample sandbox",
+      "actions": [
+        "run tests"
+      ]
+    }
+  ],
+  "approved_by_required": "Tech Lead (SAMPLE role) \u2014 accepts verification evidence at the Review gate."
+}
