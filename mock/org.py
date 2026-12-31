@@ -1,6 +1,6 @@
 """SAMPLE DATA. Illustrative scenario, not a real client.
 
-A small in-memory simulation of the Salesforce objects behind the Ridgeway
+A small in-memory simulation of the Salesforce objects behind the Cloudcrest
 new-account handoff, plus the logic each build version implements. The build
 agent's "build" is real code here, and the test agent runs real tests against it.
 The same behavior is described as Salesforce metadata in sfdx/.

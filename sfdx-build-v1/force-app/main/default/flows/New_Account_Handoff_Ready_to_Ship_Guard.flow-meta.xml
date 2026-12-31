@@ -1,41 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
-    <actionCalls>
-        <name>Check_Readiness</name>
-        <label>Check Readiness</label>
-        <locationX>176</locationX>
-        <locationY>323</locationY>
-        <actionName>HandoffReadinessService</actionName>
-        <actionType>apex</actionType>
-        <connector>
-            <targetReference>Is_Ready</targetReference>
-        </connector>
-        <flowTransactionModel>Automatic</flowTransactionModel>
-        <inputParameters>
-            <name>record</name>
-            <value>
-                <elementReference>$Record</elementReference>
-            </value>
-        </inputParameters>
-        <nameSegment>HandoffReadinessService</nameSegment>
-        <outputParameters>
-            <assignToReference>isReady</assignToReference>
-            <name>isReady</name>
-        </outputParameters>
-        <outputParameters>
-            <assignToReference>missingItems</assignToReference>
-            <name>missingItems</name>
-        </outputParameters>
-        <storeOutputAutomatically>false</storeOutputAutomatically>
-    </actionCalls>
     <apiVersion>62.0</apiVersion>
     <customErrors>
         <name>Block_Not_Ready</name>
         <label>Block Not Ready</label>
         <locationX>176</locationX>
-        <locationY>539</locationY>
+        <locationY>431</locationY>
         <customErrorMessages>
-            <errorMessage>This account can&apos;t be marked Ready to Ship yet. Missing: {!missingItems}.</errorMessage>
+            <errorMessage>This account can&apos;t be marked Ready to Ship yet. Credit must be Approved, and the first PO needs a ship-to and a requested ship date.</errorMessage>
             <isFieldError>false</isFieldError>
         </customErrorMessages>
     </customErrors>
@@ -43,7 +15,7 @@
         <name>Is_Ready</name>
         <label>Is Ready?</label>
         <locationX>176</locationX>
-        <locationY>431</locationY>
+        <locationY>323</locationY>
         <defaultConnector>
             <targetReference>Block_Not_Ready</targetReference>
         </defaultConnector>
@@ -52,7 +24,21 @@
             <name>Ready</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>isReady</leftValueReference>
+                <leftValueReference>$Record.Credit_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Approved</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Ship_To_Present</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Requested_Ship_Date_Present</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
                     <booleanValue>true</booleanValue>
@@ -61,16 +47,26 @@
             <label>Ready</label>
         </rules>
     </decisions>
-    <description>SAMPLE DATA. Fictional Ridgeway Equipment demo. US-2: blocks Ready to Ship until the handoff is ready, using HandoffReadinessService.</description>
+    <formulas>
+        <name>Ship_To_Present</name>
+        <dataType>Boolean</dataType>
+        <expression>NOT(ISBLANK({!$Record.Ship_To__c}))</expression>
+    </formulas>
+    <formulas>
+        <name>Requested_Ship_Date_Present</name>
+        <dataType>Boolean</dataType>
+        <expression>NOT(ISBLANK({!$Record.Requested_Ship_Date__c}))</expression>
+    </formulas>
+    <description>SAMPLE DATA. DV Demo. Fictional Cloudcrest Health demo. US-2: blocks Ready to Ship until credit is Approved and the first PO has a ship-to and a requested ship date. Before-save flows cannot call Apex, so the readiness check is written as flow conditions.</description>
     <environments>Default</environments>
-    <interviewLabel>New Account Handoff Ready to Ship Guard {!$Flow.CurrentDateTime}</interviewLabel>
-    <label>New Account Handoff Ready to Ship Guard</label>
+    <interviewLabel>DV Demo Cloudcrest Handoff Ready to Ship Guard {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>DV Demo Cloudcrest Handoff Ready to Ship Guard</label>
     <processType>AutoLaunchedFlow</processType>
     <start>
         <locationX>50</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>Check_Readiness</targetReference>
+            <targetReference>Is_Ready</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -85,18 +81,4 @@
         <triggerType>RecordBeforeSave</triggerType>
     </start>
     <status>Active</status>
-    <variables>
-        <name>isReady</name>
-        <dataType>Boolean</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
-    </variables>
-    <variables>
-        <name>missingItems</name>
-        <dataType>String</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
-    </variables>
 </Flow>

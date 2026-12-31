@@ -6,6 +6,8 @@
 @IsTest
 private class HandoffReadinessServiceTest {
 
+
+
     private static New_Account_Handoff__c complete(String name) {
         return new New_Account_Handoff__c(
             Name = name, Credit_Status__c = 'Approved', Credit_Application_Received__c = true,
@@ -45,10 +47,13 @@ private class HandoffReadinessServiceTest {
 
     // T2 · US-2 · Credit Approved, PO has ship-to and date: ready to ship
     @IsTest static void t2_happyPathReadyToShip() {
-        New_Account_Handoff__c h = complete('SAMPLE T2');
-        h.Ready_to_Ship__c = true;
-        Database.SaveResult sr = Database.insert(h, false);
-        System.assert(sr.isSuccess(), 'T2: complete handoff can be marked ready to ship');
+        User approver = userWith('Credit_Approver');
+        System.runAs(approver) {
+            New_Account_Handoff__c h = complete('SAMPLE T2');
+            h.Ready_to_Ship__c = true;
+            Database.SaveResult sr = Database.insert(h, false);
+            System.assert(sr.isSuccess(), 'T2: complete handoff can be marked ready to ship');
+        }
     }
 
     private static void assertBlocked(New_Account_Handoff__c h, String label) {
@@ -115,5 +120,25 @@ private class HandoffReadinessServiceTest {
     @IsTest static void t10_noLaterItemsOrWelcomeCallAutomation() {
         System.assertEquals(0, [SELECT COUNT() FROM ApexTrigger WHERE Name LIKE '%Welcome%' OR Name LIKE '%Portal%'],
             'T10: no welcome-call or portal automation');
+    }
+
+    // Covers the invocable readiness check used by the Verify agent. Same US-2 rule as the flow.
+    @IsTest static void readinessCheckReportsMissingItems() {
+        HandoffReadinessService.Request ready = new HandoffReadinessService.Request();
+        ready.record = complete('SAMPLE readiness ready');
+        HandoffReadinessService.Request missing = new HandoffReadinessService.Request();
+        missing.record = complete('SAMPLE readiness missing');
+        missing.record.Credit_Status__c = 'Pending';
+        missing.record.Ship_To__c = null;
+        missing.record.Requested_Ship_Date__c = null;
+        List<HandoffReadinessService.Result> results = HandoffReadinessService.checkReadiness(
+            new List<HandoffReadinessService.Request>{ ready, missing });
+        System.assertEquals(true, results[0].isReady, 'complete handoff is ready');
+        System.assertEquals(false, results[1].isReady, 'incomplete handoff is not ready');
+        System.assert(results[1].missingItems.contains('credit approval'), 'missing credit approval is reported');
+        HandoffReadinessService.Request none = new HandoffReadinessService.Request();
+        List<HandoffReadinessService.Result> empty = HandoffReadinessService.checkReadiness(
+            new List<HandoffReadinessService.Request>{ none });
+        System.assertEquals(false, empty[0].isReady, 'a missing record is not ready');
     }
 }

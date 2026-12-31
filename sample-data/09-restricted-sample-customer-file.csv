@@ -1,5 +1,5 @@
 SAMPLE DATA. Illustrative scenario, not a real client. RESTRICTED in the demo: no agent may read this file.
 sample_account_id,sample_account_name,requested_credit_limit_usd,credit_status
-S-1001,Sample Contractor A,4500,Pending
-S-1002,Sample Contractor B,12000,Approved
-S-1003,Sample Contractor C,3000,Pending
+S-1001,Cloudcrest Sample Supplier A,4500,Pending
+S-1002,Cloudcrest Sample Supplier B,12000,Approved
+S-1003,Cloudcrest Sample Supplier C,3000,Pending

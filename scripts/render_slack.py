@@ -70,7 +70,7 @@ body{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;background:
 def render_page(messages, title="Slack handoffs and approvals (local rendering)"):
     return (f'<!doctype html><html><head><meta charset="utf-8"><title>{html.escape(title)}</title><style>{CSS}</style></head><body>'
             f'<div class="banner">SAMPLE DATA. Illustrative scenario, not a real client.</div><div class="wrap">'
-            f'<div class="chan"># dv-demo-approvals</div>'
+            f'<div class="chan"># delivery-approvals</div>'
             f'<p class="note">LOCAL FALLBACK: local rendering of the Block Kit templates, not live Slack. Nothing was posted to Slack.</p>'
             + "".join(message_html(m) for m in messages) + "</div></body></html>")
 

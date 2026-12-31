@@ -2,7 +2,7 @@
 
 **SAMPLE DATA. Illustrative scenario, not a real client.**
 
-This repository is the sample project behind the Delivered Value video above, by John Ranaudo. It shows one made-up equipment distributor, Ridgeway Equipment, moving a sales-to-operations handoff through a chain of agents while a named person decides at each human gate.
+This repository is the sample project behind the Delivered Value video above, by John Ranaudo. It shows one fictional healthcare organization, Cloudcrest Health, moving a sales-to-operations handoff through a chain of agents while a named person decides at each human gate.
 
 Everything here is invented sample data. There is no real client, no customer data, and no production system. Salesforce work, when it is used, stays in a Salesforce Developer Edition demo org, opened in Chrome.
 

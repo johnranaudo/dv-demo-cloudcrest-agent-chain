@@ -2,11 +2,12 @@
 # SAMPLE DATA. Illustrative scenario, not a real client.
 # Deploy or validate the build in the Salesforce Developer Edition demo org.
 # Dry-run by default: prints the commands and checks the metadata locally. Nothing is sent anywhere.
+# Real runs are pinned to the org alias dv-demo-de. A deploy is refused until the Production gate is approved.
 #
 #   bash scripts/sf_deploy.sh                          # dry run, build v2
 #   bash scripts/sf_deploy.sh --version build-v1       # dry run, build v1 (never deployed in the demo)
-#   bash scripts/sf_deploy.sh --validate --target-org dv-demo-de   # check-only, needs approved org
-#   bash scripts/sf_deploy.sh --deploy --target-org dv-demo-de     # only after Review gate approval
+#   bash scripts/sf_deploy.sh --validate --target-org dv-demo-de   # check-only, needs the demo org
+#   bash scripts/sf_deploy.sh --deploy --target-org dv-demo-de     # only after Production gate approval
 set -euo pipefail
 cd "$(dirname "$0")/.."
 VERSION=build-v2; MODE=dry; ORG=""
@@ -38,11 +39,37 @@ if [ "$MODE" = deploy ]; then
 import sys; sys.path.insert(0, ".")
 from mock import chain
 s = chain.state()
-if s["review_gate"] != "approved":
-    print("Refusing: Review gate is not approved."); sys.exit(2)
+if s.get("release") not in ("approved", "released"):
+    print("Refusing: Production gate is not approved."); sys.exit(2)
 PY
 fi
 "$SF" org display --target-org "$ORG" >/dev/null || { echo "Demo org not authorized."; exit 2; }
 cd "$SRC"
-if [ "$MODE" = validate ]; then "$SF" project deploy validate --source-dir force-app --target-org "$ORG"
-else "$SF" project deploy start --source-dir force-app --target-org "$ORG"; fi
+if [ "$MODE" = validate ]; then
+  "$SF" project deploy validate --source-dir force-app --target-org "$ORG"
+  RESULT=validated
+else
+  "$SF" project deploy start --source-dir force-app --target-org "$ORG"
+  RESULT=deployed
+fi
+cd ..
+python3 - "$VERSION" "$MODE" "$RESULT" <<'PY'
+import json, sys, datetime
+from pathlib import Path
+version, mode, result = sys.argv[1:4]
+path = Path("org-data/org-deploy-audit.jsonl")
+path.parent.mkdir(exist_ok=True)
+row = {
+  "recorded_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M ET"),
+  "stage": "Production gate" if mode == "deploy" else "Verify",
+  "actor": "John Ranaudo (Delivery Lead)" if mode == "deploy" else "Verify agent",
+  "action": "Deploy build" if mode == "deploy" else "Validate build",
+  "tool": "Salesforce Developer Edition",
+  "target_org_alias": "dv-demo-de",
+  "version": version,
+  "result": result,
+}
+with path.open("a", encoding="utf-8") as f:
+    f.write(json.dumps(row) + "\n")
+print("Audit: recorded", result, version, "tool=Salesforce Developer Edition")
+PY

@@ -16,8 +16,8 @@ RUNS = chain.RUNS
 JSONL = os.path.join(RUNS, "audit-trail.jsonl")
 MD = os.path.join(RUNS, "audit-trail.md")
 LABEL = chain.LABEL
-REPO = "dv-demo-ridgeway-agent-chain"
-CHANNEL = "#dv-demo-approvals"
+REPO = "dv-demo-cloudcrest-agent-chain"
+CHANNEL = "#delivery-approvals"
 
 MAP = {
     ("Specify", "Write draft spec"): {
