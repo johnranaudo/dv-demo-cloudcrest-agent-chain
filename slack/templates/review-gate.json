@@ -12,6 +12,15 @@
       ]
     },
     {
+      "type": "context",
+      "elements": [
+        {
+          "type": "mrkdwn",
+          "text": "*Cloudcrest Health (SAMPLE / FICTIONAL), a fictional healthcare organization operating as a B2B medical-supply distributor. Non-clinical: no patients, PHI or clinical data.*"
+        }
+      ]
+    },
+    {
       "type": "header",
       "text": {
         "type": "plain_text",
