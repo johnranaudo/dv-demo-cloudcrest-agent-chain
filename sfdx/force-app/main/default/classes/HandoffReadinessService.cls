@@ -1,6 +1,6 @@
 /**
  * SAMPLE DATA. Illustrative scenario, not a real client.
- * Ridgeway Equipment new-account handoff (US-1, US-2).
+ * Cloudcrest Health new-account handoff (US-1, US-2).
  * BUILD V2 (approved at Gate 2): credit is Approved only by the credit approver role.
  * Called by the before-save flow "New Account Handoff Ready to Ship Guard".
  */

@@ -27,7 +27,7 @@
         <readable>true</readable>
     </fieldPermissions>
     <hasActivationRequired>false</hasActivationRequired>
-    <label>DV Demo Handoff Operations</label>
+    <label>DV Demo Cloudcrest Handoff Operations</label>
     <objectPermissions>
         <allowCreate>true</allowCreate>
         <allowDelete>false</allowDelete>

@@ -2,7 +2,7 @@
 
 # SAMPLE: The agent chain and the handoff card
 
-Ridgeway Equipment (sample name). Project: new-account onboarding, phase one.
+Cloudcrest Health (sample name). Project: new-account onboarding, phase one.
 
 ## The chain
 

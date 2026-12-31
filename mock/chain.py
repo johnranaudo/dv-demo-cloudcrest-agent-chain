@@ -47,7 +47,7 @@ R4_REASON = "Dismissed for this release: a field rename is cosmetic and would ne
 FIELDS = ["event_id", "sample_timestamp", "stage", "orchestrator", "actor", "action", "input_artifact", "output_artifact",
           "scope_result", "quality_check_result", "approver_role", "approver_name", "decision", "notes",
           "tool", "github_pr_and_commit", "slack_thread"]
-SLACK_CHANNEL = "#dv-demo-approvals"
+SLACK_CHANNEL = "#delivery-approvals"
 CLOCK_START = datetime(2027, 1, 12, 9, 0)
 
 INITIAL = {

@@ -57,10 +57,10 @@
         <dataType>Boolean</dataType>
         <expression>NOT(ISBLANK({!$Record.Requested_Ship_Date__c}))</expression>
     </formulas>
-    <description>SAMPLE DATA. DV Demo. Fictional Ridgeway Equipment demo. US-2: blocks Ready to Ship until credit is Approved and the first PO has a ship-to and a requested ship date. Before-save flows cannot call Apex, so the readiness check is written as flow conditions.</description>
+    <description>SAMPLE DATA. DV Demo. Fictional Cloudcrest Health demo. US-2: blocks Ready to Ship until credit is Approved and the first PO has a ship-to and a requested ship date. Before-save flows cannot call Apex, so the readiness check is written as flow conditions.</description>
     <environments>Default</environments>
-    <interviewLabel>DV Demo New Account Handoff Ready to Ship Guard {!$Flow.CurrentDateTime}</interviewLabel>
-    <label>DV Demo New Account Handoff Ready to Ship Guard</label>
+    <interviewLabel>DV Demo Cloudcrest Handoff Ready to Ship Guard {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>DV Demo Cloudcrest Handoff Ready to Ship Guard</label>
     <processType>AutoLaunchedFlow</processType>
     <start>
         <locationX>50</locationX>

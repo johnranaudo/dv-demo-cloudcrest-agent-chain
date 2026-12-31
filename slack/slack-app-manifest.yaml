@@ -15,7 +15,7 @@ oauth_config:
   scopes:
     bot:
       - chat:write        # post handoff and gate messages
-      - groups:history    # read replies in the private demo channel #dv-demo-approvals
+      - groups:history    # read replies in the private demo channel #delivery-approvals
       - groups:read       # find the private demo channel id
 settings:
   interactivity:
